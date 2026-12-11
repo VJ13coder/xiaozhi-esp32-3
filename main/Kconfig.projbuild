@@ -1271,4 +1271,7 @@ menu "TAIJIPAI_S3_CONFIG"
         启动双声道
 endmenu
 
+config LV_USE_FREETYPE
+    bool "Enable LVGL FreeType"
+    default n
 endmenu
