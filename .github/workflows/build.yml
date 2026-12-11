@@ -9,7 +9,7 @@ jobs:
   build_bread_compact_wifi:
     runs-on: ubuntu-latest
     container:
-      image: espressif/idf:v5.4
+      image: espressif/idf:v5.5
     env:
       IDF_PATH: /opt/esp/idf
       IDF_TOOLS_PATH: /opt/esp
@@ -24,7 +24,10 @@ jobs:
         run: |
           source /opt/esp/idf/export.sh
           export PATH="$IDF_PYTHON_ENV_PATH/bin:$PATH"
-          python3 scripts/build.py bread-compact-wifi --name bread-compact-wifi-128x64
+          if ! python3 scripts/build.py bread-compact-wifi --name bread-compact-wifi-128x64; then
+            cat build/log/idf_py_stderr_output_* 2>/dev/null || true
+            exit 1
+          fi
           mkdir -p releases
 
       - name: Upload firmware artifact
