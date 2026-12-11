@@ -24,7 +24,7 @@ jobs:
         run: |
           source /opt/esp/idf/export.sh
           export PATH="$IDF_PYTHON_ENV_PATH/bin:$PATH"
-          pip install --upgrade idf-component-manager
+          pip install "idf-component-manager>=2.2,<3.0"
           if ! python3 scripts/build.py bread-compact-wifi --name bread-compact-wifi-128x64; then
             echo "=== STDERR LOG ==="
             cat build/log/idf_py_stderr_output_* 2>/dev/null || true
