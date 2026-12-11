@@ -1,5 +1,9 @@
 menu "Xiaozhi Assistant"
 
+config LV_USE_FREETYPE
+    bool "Enable LVGL FreeType"
+    default n
+
 config OTA_URL
     string "Default OTA URL"
     default "https://api.tenclass.net/xiaozhi/ota/"
