@@ -24,7 +24,7 @@ jobs:
         run: |
           source /opt/esp/idf/export.sh
           export PATH="$IDF_PYTHON_ENV_PATH/bin:$PATH"
-          python3 scripts/build.py bread-compact-wifi
+          python3 scripts/build.py bread-compact-wifi --name bread-compact-wifi-128x64
           mkdir -p releases
 
       - name: Upload firmware artifact
