@@ -81,8 +81,9 @@ dependencies:
   espressif2022/esp_emote_expression: ^1.0.2
   espressif/esp_mmap_assets: ^1.4.0
   txp666/otto-emoji-gif-component:
-    version: ^1.4.0
+    version: "*"
     rules:
+      - if: "target in [esp32s3]"
    
 
   # SenseCAP Watcher Board
